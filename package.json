@@ -1,0 +1,28 @@
+{
+  "name": "8-shop",
+  "version": "1.0.0",
+  "description": "A scalable e-commerce backend API built with Node.js and Express",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IBush-8/ecommerce-api.git"
+  },
+  "license": "ISC",
+  "author": "AmirMohammad Maleki (ibush-8)",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.8.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
