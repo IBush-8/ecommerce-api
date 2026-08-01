@@ -60,7 +60,6 @@ exports.getProduct = async (req, res, next) => {
     const product = await Product.findById(productId)
       .populate("category")
       .populate("brand")
-      .populate("variants");
     if (!product) {
       const err = new Error("Product not found");
       err.statusCode = 404;

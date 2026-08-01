@@ -19,11 +19,6 @@ const variantSchema = new Schema(
       trim: true,
       uppercase: true,
     },
-
-
-    // مثال:
-    // Memory: 256GB
-    // Color: Black
     options: [
       {
         attribute: {
