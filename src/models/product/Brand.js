@@ -12,16 +12,21 @@ const brandSchema = new Schema(
 
     slug: {
       type: String,
+      required: true,
       unique: true,
       lowercase: true,
+      trim: true,
     },
 
     logo: {
       type: String,
+      default: "",
     },
 
     description: {
       type: String,
+      default: "",
+      trim: true,
     },
 
     isActive: {
