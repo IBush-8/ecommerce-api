@@ -1,5 +1,6 @@
 const Payment = require("../models/Payment");
 const Order = require("../models/product/Order");
+const { decreaseProductStock } = require("../services/inventory.service");
 
 exports.createPayment = async (req, res, next) => {
   try {
@@ -35,9 +36,19 @@ exports.createPayment = async (req, res, next) => {
       transactionId,
       paidAt: new Date(),
     });
+    for (const item of order.items) {
+      await decreaseProductStock({
+        productId: item.product,
+        variantId: item.variant,
+        amount: item.quantity,
+        reason: "order",
+        userId,
+      });
+    }
 
     order.payment.status = "paid";
     order.payment.transactionId = transactionId;
+    order.orderStatus = "processing";
 
     await order.save();
 

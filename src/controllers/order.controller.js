@@ -1,6 +1,6 @@
 const Order = require("../models/product/Order");
 const User = require("../models/user/User");
-
+const inventory = require('../services/inventory.service')
 exports.createOrder = async (req, res, next) => {
   try {
     const userId = req.user.id;
@@ -30,6 +30,19 @@ exports.createOrder = async (req, res, next) => {
       const price = item.variant ? item.variant.price : item.product.price;
 
       totalPrice += price * item.quantity;
+      if (item.variant) {
+        if (item.variant.stock < item.quantity) {
+          const error = new Error("Not enough stock");
+          error.statusCode = 400;
+          throw error;
+        }
+      } else {
+        if (item.product.stock < item.quantity) {
+          const error = new Error("Not enough stock");
+          error.statusCode = 400;
+          throw error;
+        }
+      }
 
       return {
         product: item.product._id,
@@ -171,11 +184,21 @@ exports.cancelOrder = async (req, res, next) => {
       throw error;
     }
 
-    if (order.orderStatus !== "pending") {
-      const error = new Error("Order cannot be cancelled at this stage");
+    if (order.orderStatus !== "processing") {
+      const error = new Error("Only processing orders can be cancelled");
 
       error.statusCode = 400;
       throw error;
+    }
+
+    for (const item of order.items) {
+      await inventory.increaseProductStock({
+        productId: item.product,
+        variantId: item.variant,
+        amount: item.quantity,
+        reason: "cancel",
+        userId,
+      });
     }
 
     order.orderStatus = "cancelled";

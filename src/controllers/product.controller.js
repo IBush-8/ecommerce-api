@@ -59,7 +59,7 @@ exports.getProduct = async (req, res, next) => {
     const productId = req.params.id;
     const product = await Product.findById(productId)
       .populate("category")
-      .populate("brand")
+      .populate("brand");
     if (!product) {
       const err = new Error("Product not found");
       err.statusCode = 404;
@@ -119,17 +119,17 @@ exports.createProduct = async (req, res, next) => {
 
     let parsedTags = [];
 
-    if (attributes) {
+    if (attributes && typeof attributes === "string") {
       try {
         parsedAttributes = JSON.parse(attributes);
       } catch {
         const error = new Error("Invalid attributes format");
-
         error.statusCode = 400;
         throw error;
       }
+    } else {
+      parsedAttributes = attributes;
     }
-
     if (tags) {
       try {
         parsedTags = JSON.parse(tags);

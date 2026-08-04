@@ -4,7 +4,7 @@ const Variant = require("../models/product/Variant");
 
 exports.addToCart = async (req, res, next) => {
   try {
-    const { productId, variantId, quantity } = req.body;
+    const { productId, variantId, quantity = 1 } = req.body;
 
     const userId = req.user.id;
 
@@ -24,6 +24,26 @@ exports.addToCart = async (req, res, next) => {
         error.statusCode = 404;
         throw error;
       }
+
+      if (variant.product.toString() !== productId) {
+        const error = new Error("Variant does not belong to this product");
+        error.statusCode = 400;
+        throw error;
+      }
+
+      if (variant.stock < quantity) {
+        const error = new Error("Not enough stock");
+        error.statusCode = 400;
+        throw error;
+      }
+    }
+
+    else {
+      if (product.stock < quantity) {
+        const error = new Error("Not enough stock");
+        error.statusCode = 400;
+        throw error;
+      }
     }
 
     const user = await User.findById(userId);
@@ -31,16 +51,34 @@ exports.addToCart = async (req, res, next) => {
     const existingItem = user.cart.items.find(
       (item) =>
         item.product.toString() === productId &&
-        (!variantId || item.variant?.toString() === variantId),
+        (variantId ? item.variant?.toString() === variantId : !item.variant),
     );
 
     if (existingItem) {
-      existingItem.quantity += quantity || 1;
+      const newQuantity = existingItem.quantity + quantity;
+
+      if (variantId) {
+        const variant = await Variant.findById(variantId);
+
+        if (variant.stock < newQuantity) {
+          const error = new Error("Not enough stock");
+          error.statusCode = 400;
+          throw error;
+        }
+      } else {
+        if (product.stock < newQuantity) {
+          const error = new Error("Not enough stock");
+          error.statusCode = 400;
+          throw error;
+        }
+      }
+
+      existingItem.quantity = newQuantity;
     } else {
       user.cart.items.push({
         product: productId,
         variant: variantId || null,
-        quantity: quantity || 1,
+        quantity,
       });
     }
 
