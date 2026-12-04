@@ -1,9 +1,7 @@
-# 🛒 CommerceCore API
+# CommerceCore API
 
 <p align="center">
-  <b>A scalable and production-ready e-commerce backend API</b>
-  <br>
-  Built with Node.js, Express.js and MongoDB
+  <b>An e-commerce backend foundation built with Node.js, Express.js and MongoDB</b>
 </p>
 
 <p align="center">
@@ -17,439 +15,139 @@
 
 ---
 
-# 📌 About The Project
+## Overview
 
-**CommerceCore API** is a modern and scalable e-commerce backend system built with Node.js, Express.js, and MongoDB.
+CommerceCore is a Node.js and Express REST API project for an online store. Its current scope focuses on authentication, product and category management, and product variants.
 
-The project provides a strong backend foundation for online stores by implementing real-world business logic, clean architecture, secure authentication, and scalable API design.
+The repository is an evolving project foundation, not a claim of production readiness. Shopping cart, order processing, discounts, automated tests, and deployment hardening remain future work.
 
-CommerceCore is designed to be connected with any frontend application including:
+## Implemented scope
 
-- React
-- Next.js
-- Vue.js
-- Mobile applications
+### Authentication
+- User registration and login
+- JWT-based authentication
+- Password hashing with bcrypt
+- Role-based authorization and protected routes
 
-The main goal of this project is building a maintainable and production-ready backend following professional development practices.
-
----
-
-# ✨ Features
-
-## 🔐 Authentication & Authorization
-
-- User registration
-- User login
-- JWT based authentication
-- Secure password hashing using bcrypt
-- Role-based authorization
-- Admin and customer permissions
-- Protected routes
-- Authentication middleware
-
----
-
-## 📦 Product Management
-
-- Create products
-- Update products
-- Delete products
-- Product gallery management
+### Product management
+- Product creation, update, and deletion
 - Product image upload
 - Product status management
-- Product filtering
-- Pagination
-- Category relationship
-- Brand relationship
-- Inventory tracking
+- Filtering and pagination
+- Category and brand relationships
+- Inventory-related fields
 
----
+### Product variants
+- Variant creation, update, and deletion
+- SKU generation
+- Variant pricing and stock fields
+- Attribute-based variations
 
-## 🔀 Product Variant System
-
-CommerceCore supports variable products with different configurations.
-
-Features:
-
-- Create product variants
-- Update variants
-- Delete variants
-- Automatic SKU generation
-- Variant price management
-- Variant stock management
-- Attribute based variations
-
-
-Example:
-
-```
-iPhone 15 Pro
-
-Variants:
-
-- 128GB / Black
-- 256GB / Blue
-- 512GB / White
-```
-
----
-
-## 🗂 Category Management
-
-- Create categories
-- Update categories
-- Delete categories
+### Categories
+- Category creation, update, and deletion
 - Category image upload
 - Parent-child category structure
 - Category tree generation
-- Active/inactive categories
+- Active/inactive status
 
-
-Example:
-
-```
-Electronics
-
-├── Mobile
-
-└── Laptop
-```
-
----
-
-## 🏷 Brand Management
-
-- Create brands
-- Update brands
-- Delete brands
-- Brand activation
-- Product-brand relationship
-
----
-
-## 🛒 Shopping Cart
-
-Planned features:
-
-- Add products to cart
-- Remove products from cart
-- Update quantities
-- Calculate cart total
-- Variant selection
-
----
-
-## 📋 Order Management
-
-Planned features:
-
-- Create orders
-- Track orders
-- Update order status
-- Customer order history
-- Admin order dashboard
-
----
-
-## 🎟 Discount System
-
-Planned features:
-
+### Planned
+- Shopping cart
+- Order management
 - Discount codes
-- Percentage discounts
-- Fixed discounts
-- Expiration dates
-- Usage limits
-- Product/category based discounts
+- Product reviews and wishlist
+- Redis caching
+- Docker deployment
+- Automated tests
 
----
+## Tech stack
 
-# 🏗️ Project Architecture
+| Technology | Purpose |
+|---|---|
+| Node.js | Runtime |
+| Express.js | HTTP framework |
+| MongoDB | Database |
+| Mongoose | ODM |
+| JWT | Authentication |
+| bcryptjs | Password hashing |
+| Multer | File uploads |
+| express-validator | Request validation |
+| Swagger | API documentation |
 
-```
-src
-│
-├── controllers
-│   └── HTTP request handlers and business logic
-│
-├── models
-│   └── MongoDB schemas using Mongoose
-│
-├── routes
-│   └── API endpoint definitions
-│
-├── middlewares
-│   ├── Authentication
-│   ├── Authorization
-│   ├── Validation
-│   └── Error handling
-│
-├── validators
-│   └── Request validation rules
-│
-├── docs
-│   └── Swagger documentation
-│
-├── utils
-│   └── Helper functions
-│
-├── uploads
-│   └── Uploaded files
-│
+## Project structure
+
+```text
+src/
+├── controllers/
+├── models/
+├── routes/
+├── middlewares/
+├── validators/
+├── docs/
+├── utils/
 └── app.js
 
 server.js
 ```
 
----
+## API overview
 
-# 🛠️ Tech Stack
+Swagger UI is available at:
 
-| Technology | Purpose |
-|---|---|
-| Node.js | Runtime environment |
-| Express.js | Backend framework |
-| MongoDB | Database |
-| Mongoose | MongoDB ODM |
-| JWT | Authentication |
-| bcrypt | Password security |
-| Multer | File upload handling |
-| Express Validator | Request validation |
-| Swagger | API documentation |
-| Git | Version control |
-
----
-
-# 🔌 API Documentation
-
-CommerceCore provides interactive API documentation using Swagger.
-
-After running the project:
-
-```
+```text
 http://localhost:8080/api-docs
 ```
 
-Swagger allows developers to:
+Main route groups currently documented:
 
-- View all API endpoints
-- Test requests directly
-- Send JWT authentication tokens
-- Check request formats
-- View API responses
+| Module | Base path |
+|---|---|
+| Authentication | `/api/auth` |
+| Products | `/api/products` |
+| Variants | `/api/products/:productId/variants` |
+| Categories | `/api/categories` |
 
----
+Refer to the Swagger UI for the request schemas and available operations.
 
-# 📁 API Modules
+## Getting started
 
-## Authentication
-
-Base URL:
-
-```
-/api/auth
-```
-
-Endpoints:
-
-```
-POST   /register
-
-POST   /login
-```
-
----
-
-## Products
-
-Base URL:
-
-```
-/api/products
-```
-
-Endpoints:
-
-```
-GET      /
-
-GET      /:id
-
-POST     /add-product
-
-PATCH    /:id
-
-DELETE   /:id
-```
-
----
-
-## Variants
-
-Base URL:
-
-```
-/api/products/:productId/variants
-```
-
-Endpoints:
-
-```
-POST
-
-GET
-
-PATCH
-
-DELETE
-```
-
----
-
-## Categories
-
-Base URL:
-
-```
-/api/categories
-```
-
-Endpoints:
-
-```
-GET
-
-POST
-
-PATCH
-
-DELETE
-```
-
----
-
-# ⚙️ Installation
-
-## Clone Repository
+### 1. Clone
 
 ```bash
 git clone https://github.com/IBush-8/ecommerce-api.git
+cd ecommerce-api
 ```
 
----
-
-## Install Dependencies
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
----
-
-# 🔐 Environment Variables
+### 3. Configure environment variables
 
 Create a `.env` file:
 
 ```env
 PORT=8080
-
-MONGO_URI=mongodb://localhost:27017/8shop
-
-JWT_SECRET=adfijawefnsafij234j900we0u8as0fhanl;@345
-
+MONGO_URI=mongodb://127.0.0.1:27017/8shop
+JWT_SECRET=replace_with_a_long_random_secret
 JWT_EXPIRE=7d
 ```
 
----
+Never commit real credentials or production secrets to the repository.
 
-# 🚀 Running Project
+### 4. Run
 
-## Development
+The current package script provides:
 
 ```bash
 npm run dev
 ```
 
-## Production
+## Security notes
 
-```bash
-npm start
-```
+The project includes password hashing, JWT authentication, role checks, request validation, and protected routes. These features do not by themselves establish production readiness; deployment security, automated tests, operational monitoring, and a full review are still necessary.
 
----
+## Author
 
-# 🧪 Testing
-
-Recommended tools:
-
-- Postman
-- Swagger UI
-
-
-Testing flow:
-
-```
-Register User
-
-↓
-
-Login
-
-↓
-
-Receive JWT Token
-
-↓
-
-Access Protected Routes
-
-↓
-
-Manage Products / Categories
-```
-
----
-
-# 🔒 Security
-
-Implemented security practices:
-
-- Password hashing
-- JWT authentication
-- Role based access control
-- Request validation
-- Protected admin routes
-- Centralized error handling
-
----
-
-# 📈 Future Roadmap
-
-- [ ] Brand module
-- [ ] Shopping cart
-- [ ] Order management
-- [ ] Payment gateway
-- [ ] Discount engine
-- [ ] Product reviews
-- [ ] Wishlist system
-- [ ] Redis caching
-- [ ] Docker deployment
-- [ ] Automated testing
-
----
-
-# 👨‍💻 Author
-
-## IBush-8
-
-Backend Developer focused on building scalable and real-world web systems.
-
-GitHub:
-
-https://github.com/IBush-8
-
----
-
-# ⭐ Support
-
-If you find this project useful, consider giving it a star ⭐
+**IBush-8** — [GitHub](https://github.com/IBush-8) · [Portfolio](https://ibush8-portfolio.onrender.com)
